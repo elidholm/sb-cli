@@ -105,10 +105,11 @@ class TestIsValidChapter(unittest.TestCase):
         """Test chapter 23 for Revelation is invalid."""
         self.assertFalse(_is_valid_chapter("Revelation", 23))
 
-    def test_valid_chapter_exact_case(self):
-        """Test chapter validation uses exact case matching for book names."""
+    def test_valid_chapter_ignores_book_name_case(self):
+        """Test chapter validation accepts book names regardless of case."""
         self.assertTrue(_is_valid_chapter("Genesis", 1))
-        self.assertFalse(_is_valid_chapter("genesis", 1))  # Case-sensitive dict lookup
+        self.assertTrue(_is_valid_chapter("genesis", 1))
+        self.assertTrue(_is_valid_chapter("GENESIS", 1))
 
     def test_obadiah_single_chapter(self):
         """Test Obadiah which has only 1 chapter."""

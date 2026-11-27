@@ -298,7 +298,7 @@ class TestChapterCLIIntegration(unittest.TestCase):
         with patch("bible.daily_exists", return_value=True):
             result = self.runner.invoke(
                 app,
-                ["Genesis", "1", "--path", str(self.vault_path), "--date", "2024-01-15"],
+                ["genesis", "1", "--path", str(self.vault_path), "--date", "2024-01-15"],
             )
 
         self.assertEqual(result.exit_code, 0)

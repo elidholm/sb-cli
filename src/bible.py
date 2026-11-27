@@ -93,16 +93,17 @@ KJV_BIBLE_BOOKS = [
     ("Revelation", 22),
 ]
 
+CHAPTERS_BY_BOOK = {book.casefold(): chapters for book, chapters in KJV_BIBLE_BOOKS}
+
 
 def _is_valid_chapter(book: str, chapter: int) -> bool:
     """Check if a chapter is valid for a given book."""
-    return 1 <= chapter <= dict(KJV_BIBLE_BOOKS).get(book, 0)
+    return 1 <= chapter <= CHAPTERS_BY_BOOK.get(book.casefold(), 0)
 
 
 def _is_valid_book(book: str) -> bool:
     """Check if a book is valid."""
-    all_books = {b.lower() for b, _ in KJV_BIBLE_BOOKS}
-    return book.lower() in all_books
+    return book.casefold() in CHAPTERS_BY_BOOK
 
 
 def _is_old_testament(book: str) -> bool:

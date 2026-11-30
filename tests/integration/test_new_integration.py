@@ -102,7 +102,7 @@ class TestEmptyCommandIntegration(unittest.TestCase):
     @patch("new.load_config")
     def test_empty_creates_inbox_if_missing(self, mock_load_config):
         """Test that empty command creates inbox folder if it doesn't exist."""
-        mock_config = Config(vault_path=self.vault_path, inbox_folder="9_NewInbox")
+        mock_config = Config(vault_path=self.vault_path, inbox_folder="9_NewInbox/Nested")
         mock_load_config.return_value = mock_config
 
         ctx = MagicMock()
@@ -116,7 +116,7 @@ class TestEmptyCommandIntegration(unittest.TestCase):
                     tags=None,
                 )
 
-        inbox_path = self.vault_path / "9_NewInbox"
+        inbox_path = self.vault_path / "9_NewInbox" / "Nested"
         self.assertTrue(inbox_path.exists())
         self.assertTrue((inbox_path / "new_inbox_note.md").exists())
 

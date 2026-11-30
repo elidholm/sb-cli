@@ -82,4 +82,17 @@ def load_config(config_file: Path, vault_path: Optional[Path]) -> Config:
     if not (config.vault_path / ".obsidian").exists():
         raise InvalidVaultError(f"{config.vault_path} is not a valid Obsidian vault.")
 
+    inbox_folder = Path(config.inbox_folder)
+    if inbox_folder.is_absolute():
+        raise InvalidVaultError(f"Inbox folder must be a relative path inside the vault: {config.inbox_folder}")
+
+    try:
+        vault_root = config.vault_path.resolve()
+        inbox_path = (config.vault_path / inbox_folder).resolve()
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise InvalidVaultError(f"Invalid inbox folder: {config.inbox_folder}") from exc
+
+    if not inbox_path.is_relative_to(vault_root):
+        raise InvalidVaultError(f"Inbox folder must be a relative path inside the vault: {config.inbox_folder}")
+
     return config

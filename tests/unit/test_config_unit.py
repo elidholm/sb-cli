@@ -118,7 +118,7 @@ class TestLoadConfig(unittest.TestCase):
         self.assertEqual(result.vault_path, mock_vault_path)
         self.assertEqual(result.inbox_folder, INBOX_FOLDER)
 
-        mock_vault_path.__truediv__.assert_called_with(".obsidian")
+        mock_vault_path.__truediv__.assert_any_call(".obsidian")
 
     @patch("config.Config.load")
     @patch("config.find_vault_root")
@@ -144,7 +144,7 @@ class TestLoadConfig(unittest.TestCase):
         self.assertEqual(result.vault_path, mock_vault_path)
         self.assertEqual(result.inbox_folder, "0_Inbox")
 
-        mock_vault_path.__truediv__.assert_called_with(".obsidian")
+        mock_vault_path.__truediv__.assert_any_call(".obsidian")
 
     @patch("config.Config.load")
     @patch("config.find_vault_root")
@@ -176,7 +176,7 @@ class TestLoadConfig(unittest.TestCase):
         self.assertEqual(result.vault_path, mock_cli_vault_path)
         self.assertEqual(result.inbox_folder, "0_Inbox")
 
-        mock_cli_vault_path.__truediv__.assert_called_with(".obsidian")
+        mock_cli_vault_path.__truediv__.assert_any_call(".obsidian")
 
     @patch("config.Config.load")
     @patch("config.find_vault_root")

@@ -77,6 +77,50 @@ class TestConfigIntegration(unittest.TestCase):
             self.assertIsInstance(result, Config)
             self.assertEqual(result.vault_path, cli_vault)
 
+    def test_load_config_allows_nested_inbox_inside_vault(self):
+        """Nested inbox folders inside the vault remain valid."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            vault_path = root / "test_vault"
+            vault_path.mkdir()
+            (vault_path / ".obsidian").mkdir()
+
+            config_path = root / "config.yaml"
+            config_path.write_text(
+                yaml.safe_dump({"vault_path": str(vault_path), "inbox_folder": "notes/inbox"}),
+                encoding="utf-8",
+            )
+
+            result = load_config(config_path, vault_path=None)
+
+            self.assertEqual(result.inbox_folder, "notes/inbox")
+
+    def test_load_config_rejects_inbox_paths_outside_vault(self):
+        """Absolute and parent-traversing inbox paths cannot escape the vault."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            vault_path = root / "test_vault"
+            vault_path.mkdir()
+            (vault_path / ".obsidian").mkdir()
+            config_path = root / "config.yaml"
+
+            for inbox_folder in ("../outside", str(root / "outside")):
+                with self.subTest(inbox_folder=inbox_folder):
+                    config_path.write_text(
+                        yaml.safe_dump({"vault_path": str(vault_path), "inbox_folder": inbox_folder}),
+                        encoding="utf-8",
+                    )
+
+                    with self.assertRaisesRegex(InvalidVaultError, "relative path inside the vault"):
+                        load_config(config_path, vault_path=None)
+
+            config_path.write_text(
+                yaml.safe_dump({"vault_path": str(vault_path), "inbox_folder": str(vault_path / "absolute-inbox")}),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(InvalidVaultError, "relative path inside the vault"):
+                load_config(config_path, vault_path=None)
+
     def test_load_config_no_vault_integration(self):
         """Integration test when no vault is available."""
         with tempfile.TemporaryDirectory() as temp_dir:

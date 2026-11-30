@@ -229,6 +229,9 @@ class TestInfoCommandIntegration(unittest.TestCase):
         vault_path = self.temp_path / "test_vault"
         vault_path.mkdir()
         self.create_test_vault_structure(vault_path)
+        nested_inbox = vault_path / "0_Inbox" / "nested"
+        nested_inbox.mkdir()
+        (nested_inbox / "nested_note.md").write_text("# Nested Inbox Note")
 
         # Mock config
         mock_config = Config(vault_path=vault_path, inbox_folder="0_Inbox")
@@ -241,7 +244,8 @@ class TestInfoCommandIntegration(unittest.TestCase):
             mock_print.assert_any_call(":brain: Second Brain Vault: [green]{}[/green]".format(vault_path))
 
             # Verify all folders were checked
-            mock_print.assert_any_call("\t:white_check_mark: [green]0_Inbox[/green] (2 notes)")
+            mock_print.assert_any_call("\t:white_check_mark: [green]0_Inbox[/green] (3 notes)")
+            mock_print.assert_any_call("\n:inbox_tray: Inbox has [yellow]2[/yellow] unprocessed notes")
 
     @patch("sb.load_config")
     def test_info_integration_partial_vault(self, mock_load_config):

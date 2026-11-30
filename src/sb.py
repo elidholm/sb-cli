@@ -154,18 +154,18 @@ def info(
     for folder in folders:
         folder_path = config.vault_path / folder
         if folder_path.exists() and folder_path.is_dir():
-            md_files = list(folder_path.glob("**/*.md"))
-            print(f"\t:white_check_mark: [green]{folder}[/green] ({len(md_files)} notes)")
+            md_count = sum(1 for _ in folder_path.glob("**/*.md"))
+            print(f"\t:white_check_mark: [green]{folder}[/green] ({md_count} notes)")
         else:
             print(f"\t:cross_mark: [red]{folder} (missing)[/red]")
 
     # Inbox status
     inbox_path = config.vault_path / config.inbox_folder
     if inbox_path.exists() and inbox_path.is_dir():
-        inbox_files = list(inbox_path.glob("*.md"))
-        if inbox_files:
-            print(f"\n:inbox_tray: Inbox has [yellow]{len(inbox_files)}[/yellow] unprocessed notes")
-            if len(inbox_files) > 5:
+        inbox_count = sum(1 for _ in inbox_path.glob("*.md"))
+        if inbox_count:
+            print(f"\n:inbox_tray: Inbox has [yellow]{inbox_count}[/yellow] unprocessed notes")
+            if inbox_count > 5:
                 print("\t:light_bulb: [yellow]Consider doing a weekly review![/yellow]")
         else:
             print("\n:inbox_tray: Inbox is empty :sparkles:")

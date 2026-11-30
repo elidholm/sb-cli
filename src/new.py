@@ -66,7 +66,7 @@ def empty(
         note_filename += ".md"
 
     inbox_path = config.vault_path / config.inbox_folder
-    inbox_path.mkdir(exist_ok=True)
+    inbox_path.mkdir(parents=True, exist_ok=True)
 
     note_path = inbox_path / note_filename
 
